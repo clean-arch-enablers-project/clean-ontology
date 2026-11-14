@@ -66,6 +66,8 @@ A **canonical name** identifies that shared concept. Both representations can de
 
 Sharing a canonical concept does not require sharing a software type or database structure. The declaration makes their common meaning explicit across those implementation differences.
 
+Documentation tools can use canonical names to group related representations across subdomains and show which parts of the system model the same concept. That connection also identifies representations worth reviewing when the domain meaning changes. The canonical name supplies the semantic connection; data synchronization and conversion between representations require their own contracts and implementation.
+
 ```mermaid
 %%{init: {'theme': 'dark', 'themeVariables': {'lineColor': '#ffffff', 'edgeLabelBackground': '#000000', 'primaryTextColor': '#ffffff'}}}%%
 flowchart TD
@@ -137,6 +139,8 @@ Within Clean Ontology, use-case declarations describe who a capability serves, w
 
 The affected resource-owner declaration identifies which kinds of owners the capability concerns. For example, an application may contain many workspaces, each owning its own documents. Declaring ***Workspace*** as an affected owner type says that the capability concerns workspace-owned resources, without choosing a specific workspace.
 
+The owner type named by the capability must use the same vocabulary as the corresponding business entity declarations. This connects the two sides of the ontology: an entity declares that it can be a resource owner, and a use case declares that its operation concerns resources belonging to that kind of owner.
+
 An **owner identifier** distinguishes a particular owner, such as one workspace, from others of the same type. The owner type names the category; the identifier names the specific owner involved in an execution.
 
 An **action identifier** gives an edge capability a stable reference in the permission system. Policies can refer to that action independently of local implementation names. For example, ***View Document*** can be declared read-only and ***Edit Document*** as manipulation, both affecting workspace-owned resources.
@@ -146,6 +150,8 @@ An **action identifier** gives an edge capability a stable reference in the perm
 #### Declarations and Their Consumers
 
 Ontology declarations make the relationships available to documentation and tooling. Canonical names let tools connect representations across subdomains. Capability declarations let them identify the available actions, their intended audience, the owners they concern, and whether they read or change information.
+
+Declaration metadata can accompany descriptions of the representation's properties, behavior, and input/output contracts. The **autodoc** component from [Clean Autofeatures](https://github.com/clean-arch-enablers-project/clean-autofeatures/blob/feature/hello-world/concept/README.md) collects that information into machine-readable documentation. A documentation consumer can then discover what a representation or capability means without executing its business behavior.
 
 Permission tooling can also consume these declarations to register actions and establish standard roles, such as full-access or read-only roles for resource owners. These are practical uses of the vocabulary; the ontology itself defines the meaning that makes such automation possible.
 
