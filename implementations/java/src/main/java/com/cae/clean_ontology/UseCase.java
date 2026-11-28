@@ -3,12 +3,12 @@ package com.cae.clean_ontology;
 import java.lang.annotation.*;
 
 /**
- * Declares the boundary, authorization requirement, and optional impact of an application use case.
+ * Declares the boundary, authorization requirement, and optional impact of a use-case class.
  * Consumers validate the authorization choice against the declared boundary.
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
-@Target({ElementType.TYPE, ElementType.METHOD})
+@Target(ElementType.TYPE)
 public @interface UseCase {
 
     /** {@return the audience served by the use case} */

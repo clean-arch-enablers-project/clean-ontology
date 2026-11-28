@@ -2,6 +2,9 @@ package com.cae.clean_ontology;
 
 import org.junit.jupiter.api.Test;
 
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Target;
+
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -26,7 +29,7 @@ class OntologyAnnotationsTest {
 
     @Test
     void identifiesBoundaryComponentsAndPortContracts() {
-        assertTrue(MembershipListener.class.isAnnotationPresent(InboundDependency.class));
+        assertTrue(DocumentController.class.isAnnotationPresent(InboundDependency.class));
         assertTrue(DocumentStoreAdapter.class.isAnnotationPresent(OutboundDependency.class));
         assertEquals(Port.NecessityType.PERSISTENCE_LAYER,
                 DocumentStore.class.getDeclaredAnnotation(Port.class).necessityType());
@@ -35,9 +38,13 @@ class OntologyAnnotationsTest {
     }
 
     @Test
-    void readsInternalScopeAndImpactMetadataFromAMethod() throws NoSuchMethodException {
-        var method = MembershipListener.class.getDeclaredMethod("synchronizeMembership");
-        var declaration = method.getDeclaredAnnotation(UseCase.class);
+    void declaresUseCasesAtTypeLevel() {
+        assertArrayEquals(new ElementType[]{ElementType.TYPE}, UseCase.class.getDeclaredAnnotation(Target.class).value());
+    }
+
+    @Test
+    void readsInternalScopeAndImpactMetadataFromAClass() {
+        var declaration = SynchronizeMembership.class.getDeclaredAnnotation(UseCase.class);
 
         assertEquals(UseCase.Boundary.INTERNAL, declaration.boundary());
         assertEquals(UseCase.Authorization.SCOPES, declaration.authorization());
@@ -47,9 +54,8 @@ class OntologyAnnotationsTest {
     }
 
     @Test
-    void readsAnEdgeScopeExpressionAndReadOperation() throws NoSuchMethodException {
-        var declaration = DocumentEndpoint.class.getDeclaredMethod("viewDocument")
-                .getDeclaredAnnotation(UseCase.class);
+    void readsAnEdgeScopeExpressionAndReadOperation() {
+        var declaration = ViewDocument.class.getDeclaredAnnotation(UseCase.class);
 
         assertEquals(UseCase.Boundary.EDGE, declaration.boundary());
         assertEquals(UseCase.Authorization.SCOPES, declaration.authorization());
@@ -92,21 +98,19 @@ class OntologyAnnotationsTest {
     }
 
     @InboundDependency
-    private static class MembershipListener {
-        @UseCase(boundary = UseCase.Boundary.INTERNAL, authorization = UseCase.Authorization.SCOPES,
-                requirement = "membership.sync",
-                affectedOwnerTypes = Workspace.class, operationType = UseCase.OperationType.MANIPULATION)
-        void synchronizeMembership() {
-        }
+    private static class DocumentController {
     }
 
-    @InboundDependency
-    private static class DocumentEndpoint {
-        @UseCase(boundary = UseCase.Boundary.EDGE, authorization = UseCase.Authorization.SCOPES,
-                requirement = "documents.read AND workspace.read",
-                affectedOwnerTypes = Workspace.class, operationType = UseCase.OperationType.READ)
-        void viewDocument() {
-        }
+    @UseCase(boundary = UseCase.Boundary.INTERNAL, authorization = UseCase.Authorization.SCOPES,
+            requirement = "membership.sync",
+            affectedOwnerTypes = Workspace.class, operationType = UseCase.OperationType.MANIPULATION)
+    private static class SynchronizeMembership {
+    }
+
+    @UseCase(boundary = UseCase.Boundary.EDGE, authorization = UseCase.Authorization.SCOPES,
+            requirement = "documents.read AND workspace.read",
+            affectedOwnerTypes = Workspace.class, operationType = UseCase.OperationType.READ)
+    private static class ViewDocument {
     }
 
     @Port(necessityType = Port.NecessityType.PERSISTENCE_LAYER)
