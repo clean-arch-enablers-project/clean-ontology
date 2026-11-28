@@ -24,13 +24,16 @@ Three participants describe the work being requested:
 
 For example, when a user edits a document, the user is the actor, editing is the action, and the document is the resource. The application carries out that action through a **[use case](https://github.com/clean-arch-enablers-project/clean-use-cases/blob/feature/hello-world/concept/README.md)**: a workflow that performs the work required to achieve the requested outcome.
 
-Clean Ontology describes two complementary subjects: **business entities** (the concepts participating in the domain) and **[use cases](https://github.com/clean-arch-enablers-project/clean-use-cases/blob/feature/hello-world/concept/README.md)** (the capabilities that perform work involving them). Entity declarations identify what is represented and its ontological functions. Use-case declarations identify the capability's audience, affected resource-owner types, and operation characteristics.
+Clean Ontology describes domain roles and application contracts. **Business entities** are the domain participants. **[Use cases](https://github.com/clean-arch-enablers-project/clean-use-cases/blob/feature/hello-world/concept/README.md)** are the capabilities that perform work involving them. **Inbound components** receive requests and events at the application boundary. **Outbound components** connect application work to dependencies, and **ports** declare the contracts use cases need from those dependencies.
 
 ```mermaid
 %%{init: {'theme': 'dark', 'themeVariables': {'lineColor': '#ffffff', 'edgeLabelBackground': '#000000', 'primaryTextColor': '#ffffff'}}}%%
 flowchart TD
     ontology["Ontology declarations"] --> entities["Business entities<br/>(what participates)"]
     ontology --> capabilities["Use cases<br/>(what work is performed)"]
+    ontology --> inbound["Inbound components<br/>(receive requests and events)"]
+    ontology --> outbound["Outbound components<br/>(connect to dependencies)"]
+    ontology --> ports["Ports<br/>(declare dependency contracts)"]
     entities --> names["Canonical names<br/>and groupings"]
     entities --> functions["Canonical functions<br/>Actor · resource · resource owner"]
     capabilities --> boundary["Boundary<br/>Edge or internal"]
@@ -135,7 +138,7 @@ Within Clean Ontology, use-case declarations describe who a capability serves, w
 - **Boundary:** whether the capability is an edge or internal [use case](https://github.com/clean-arch-enablers-project/clean-use-cases/blob/feature/hello-world/concept/README.md).
 - **Affected resource-owner types:** the categories of owners whose resources it concerns, such as ***Workspace***.
 - **Operation type:** whether it reads information or manipulates it through creation, modification, or deletion.
-- **Authorization requirements:** the scope requirements or action identity used for permission decisions.
+- **Authorization requirements** give an internal capability a scope expression. An edge capability declares a scope expression or an action identifier for role policies.
 
 The affected resource-owner declaration identifies which kinds of owners the capability concerns. For example, an application may contain many workspaces, each owning its own documents. Declaring ***Workspace*** as an affected owner type says that the capability concerns workspace-owned resources, without choosing a specific workspace.
 
@@ -144,6 +147,16 @@ The owner type named by the capability must use the same vocabulary as the corre
 An **owner identifier** distinguishes a particular owner, such as one workspace, from others of the same type. The owner type names the category; the identifier names the specific owner involved in an execution.
 
 An **action identifier** gives an edge capability a stable reference in the permission system. Policies can refer to that action independently of local implementation names. For example, ***View Document*** can be declared read-only and ***Edit Document*** as manipulation, both affecting workspace-owned resources.
+
+<br>
+
+#### Inbound and Outbound Component Declarations
+
+An **inbound component** receives work from outside the application. An HTTP endpoint can receive a document request, and an event listener can receive an event that starts membership synchronization.
+
+An **outbound component** connects the application's work to a dependency. For example, a document workflow calls a storage component to retrieve a document.
+
+A [**port**](https://github.com/clean-arch-enablers-project/clean-use-cases/blob/feature/hello-world/concept/README.md#ports) expresses the dependency operation in the use case's terms. Its declaration identifies a need for persistence, such as storing a document, or for an external service, such as delivering a notification. An outbound adapter implements the port and translates between the use case's contract and the data format used by the dependency.
 
 <br>
 
