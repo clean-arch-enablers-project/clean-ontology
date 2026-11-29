@@ -20,7 +20,7 @@ Add this dependency to the `<dependencies>` section of your application's `pom.x
 <dependency>
     <groupId>com.clean-arch-enablers</groupId>
     <artifactId>clean-ontology</artifactId>
-    <version>1.0.0-RC1</version>
+    <version>1.0.0-RC2</version>
 </dependency>
 ```
 
@@ -245,6 +245,35 @@ class JdbcDocumentStore implements DocumentStore {
                 .param("title", title)
                 .update() > 0;
     }
+}
+```
+
+<br>
+
+#### Inspect the roles of a type
+
+Pass a class, record, or interface to the inspection utilities. They read the annotations declared on that type. A class that implements a port can have its own role, such as outbound dependency, while the port role belongs to the annotated interface.
+
+| Java API | Purpose |
+| --- | --- |
+| `Ontology.isBusinessEntity(Class<?>)`, `isUseCase(Class<?>)`, `isPort(Class<?>)`, `isInboundDependency(Class<?>)`, `isOutboundDependency(Class<?>)` | Check for the corresponding Clean Ontology annotation. |
+| `Ontology.rolesOf(Class<?>)` | List the type's declared `OntologyRole` values. |
+| `BusinessEntities.isActor(Class<?>)`, `isResource(Class<?>)`, `isOwner(Class<?>)` | Check for a role within the type's `@BusinessEntity` declaration. |
+| `BusinessEntities.rolesOf(Class<?>)` | List the type's declared `BusinessEntity.Role` values. |
+
+Both lists are immutable and are empty when there are no matching declarations.
+
+```java
+import com.cae.clean_ontology.BusinessEntities;
+import com.cae.clean_ontology.Ontology;
+
+void main() {
+    System.out.println(Ontology.isUseCase(RenameDocument.class));       // true
+    System.out.println(Ontology.isPort(DocumentStore.class));           // true
+    System.out.println(Ontology.rolesOf(JdbcDocumentStore.class));      // [OUTBOUND_DEPENDENCY]
+    System.out.println(Ontology.isBusinessEntity(Workspace.class));     // true
+    System.out.println(BusinessEntities.isOwner(Workspace.class));      // true
+    System.out.println(BusinessEntities.rolesOf(Workspace.class));      // [OWNER, RESOURCE]
 }
 ```
 
