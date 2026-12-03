@@ -8,7 +8,8 @@ import java.lang.annotation.Target;
 
 /**
  * Declares a business entity's canonical concepts and the roles it plays.
- * A representation can name multiple concepts and play multiple roles.
+ * Every business entity plays the {@link Role#RESOURCE} role and can also play the actor or owner role.
+ * A representation can name multiple concepts.
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
@@ -20,8 +21,12 @@ public @interface BusinessEntity {
      */
     String[] canonicalNames() default {};
 
-    /** {@return the roles played by the entity, or an empty array when none are declared} */
-    Role[] roles() default {};
+    /**
+     * Supplies roles for the entity. The resource role applies to every declaration.
+     * @return the specified roles, defaulting to {@link Role#RESOURCE}
+     * @see BusinessEntities#rolesOf(Class)
+     */
+    Role[] roles() default {Role.RESOURCE};
 
     /** Describes how a business entity participates in actions and ownership. */
     enum Role {

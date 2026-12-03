@@ -20,7 +20,7 @@ Add this dependency to the `<dependencies>` section of your application's `pom.x
 <dependency>
     <groupId>com.clean-arch-enablers</groupId>
     <artifactId>clean-ontology</artifactId>
-    <version>1.0.0-RC2</version>
+    <version>1.0.0-RC3</version>
 </dependency>
 ```
 
@@ -33,9 +33,9 @@ Use `@BusinessEntity` to declare a type's [canonical names and domain roles](../
 | Java API | Purpose |
 | --- | --- |
 | `canonicalNames()` | Name the domain concepts represented by this type. |
-| `roles()` | Declare one or more of `BusinessEntity.Role.ACTOR`, `RESOURCE`, and `OWNER`. |
+| `roles()` | Declare `BusinessEntity.Role.ACTOR` or `OWNER` as applicable. An explicit `RESOURCE` is also accepted. |
 
-Both arrays can be omitted.
+Both arrays can be omitted. Every `@BusinessEntity` is already a resource.
 
 ```java
 import com.cae.clean_ontology.BusinessEntity;
@@ -44,10 +44,10 @@ import com.cae.clean_ontology.BusinessEntity.Role;
 @BusinessEntity(canonicalNames = "User", roles = Role.ACTOR)
 record User(String id) {}
 
-@BusinessEntity(canonicalNames = "Workspace", roles = {Role.OWNER, Role.RESOURCE})
+@BusinessEntity(canonicalNames = "Workspace", roles = Role.OWNER)
 record Workspace(String id) {}
 
-@BusinessEntity(canonicalNames = "Document", roles = Role.RESOURCE)
+@BusinessEntity(canonicalNames = "Document")
 record Document(String id, String workspaceId, String title) {}
 ```
 
@@ -258,8 +258,8 @@ Pass a class, record, or interface to the inspection utilities. They read the an
 | --- | --- |
 | `Ontology.isBusinessEntity(Class<?>)`, `isUseCase(Class<?>)`, `isPort(Class<?>)`, `isInboundDependency(Class<?>)`, `isOutboundDependency(Class<?>)` | Check for the corresponding Clean Ontology annotation. |
 | `Ontology.rolesOf(Class<?>)` | List the type's declared `OntologyRole` values. |
-| `BusinessEntities.isActor(Class<?>)`, `isResource(Class<?>)`, `isOwner(Class<?>)` | Check for a role within the type's `@BusinessEntity` declaration. |
-| `BusinessEntities.rolesOf(Class<?>)` | List the type's declared `BusinessEntity.Role` values. |
+| `BusinessEntities.isActor(Class<?>)`, `isResource(Class<?>)`, `isOwner(Class<?>)` | Check the type's business entity roles. `isResource` is true for every `@BusinessEntity`. |
+| `BusinessEntities.rolesOf(Class<?>)` | List the type's `BusinessEntity.Role` values, including the resource role. |
 
 Both lists are immutable and are empty when there are no matching declarations.
 

@@ -48,6 +48,8 @@ class OntologyInspectionTest {
     void inspectsBusinessEntityRoles() {
         assertTrue(BusinessEntities.isActor(User.class));
         assertTrue(BusinessEntities.isResource(User.class));
+        assertTrue(BusinessEntities.isResource(Workspace.class));
+        assertTrue(BusinessEntities.isResource(AccountOverview.class));
         assertTrue(BusinessEntities.isOwner(Workspace.class));
         assertFalse(BusinessEntities.isActor(Workspace.class));
         assertFalse(BusinessEntities.isResource(Object.class));
@@ -55,8 +57,10 @@ class OntologyInspectionTest {
 
         assertEquals(List.of(BusinessEntity.Role.ACTOR, BusinessEntity.Role.RESOURCE),
                 BusinessEntities.rolesOf(User.class));
+        assertEquals(List.of(BusinessEntity.Role.OWNER, BusinessEntity.Role.RESOURCE),
+                BusinessEntities.rolesOf(Workspace.class));
         assertEquals(List.of(), BusinessEntities.rolesOf(Object.class));
-        assertEquals(List.of(), BusinessEntities.rolesOf(AccountOverview.class));
+        assertEquals(List.of(BusinessEntity.Role.RESOURCE), BusinessEntities.rolesOf(AccountOverview.class));
         assertThrows(UnsupportedOperationException.class, () -> BusinessEntities.rolesOf(User.class).clear());
     }
 
@@ -66,7 +70,7 @@ class OntologyInspectionTest {
     @BusinessEntity(roles = BusinessEntity.Role.OWNER)
     private record Workspace(String id) {}
 
-    @BusinessEntity
+    @BusinessEntity(roles = {})
     private record AccountOverview(User user, Workspace workspace) {}
 
     @UseCase(boundary = UseCase.Boundary.EDGE, authorization = UseCase.Authorization.SCOPES,

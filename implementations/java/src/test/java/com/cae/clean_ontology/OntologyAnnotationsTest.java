@@ -22,7 +22,7 @@ class OntologyAnnotationsTest {
                 BusinessEntity.Role.ACTOR, BusinessEntity.Role.RESOURCE, BusinessEntity.Role.OWNER
         }, user.roles());
         assertArrayEquals(new String[]{"User", "Workspace"}, overview.canonicalNames());
-        assertEquals(0, overview.roles().length);
+        assertArrayEquals(new BusinessEntity.Role[]{BusinessEntity.Role.RESOURCE}, overview.roles());
         assertEquals(0, workspace.canonicalNames().length);
         assertArrayEquals(new BusinessEntity.Role[]{BusinessEntity.Role.OWNER}, workspace.roles());
     }
