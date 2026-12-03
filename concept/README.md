@@ -53,7 +53,7 @@ Actor, resource, and resource owner are **ontological functions** of business en
 
 A **domain concept** names something the system models, such as a user, document, or workspace. Here, **business entity** and **domain entity** refer to that same idea. The domain concept's **ontological functions** describe how it participates in the relationships being modeled: a user can act (be an _actor_), a document can be acted upon (_be a resource_), and a workspace can own that document (_be a resource owner_).
 
-The actor, resource, and resource-owner functions can overlap. A user can act upon documents, own resources, and itself be a resource when an administrative action updates it. A workspace can own documents while being the resource targeted by another action.
+Every business entity can be the target of an action and therefore plays the resource role. It can also act or own resources. A user can act upon documents, own resources, and be the target of an administrative update. A workspace can own documents while being the resource targeted by another action.
 
 Taken together, business entities and their ontological functions describe what is being modeled and how it participates as an actor, resource, or resource owner. A single entity can fulfill several of these functions, depending on the relationship or action being described.
 

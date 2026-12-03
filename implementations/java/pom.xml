@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.clean-arch-enablers</groupId>
     <artifactId>clean-ontology</artifactId>
-    <version>1.0.0-RC2</version>
+    <version>1.0.0-RC3</version>
     <name>Clean Ontology</name>
     <description>Java implementation of the Clean Ontology concept</description>
     <url>https://github.com/clean-arch-enablers-project/clean-ontology</url>
